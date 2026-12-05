@@ -1,183 +1,262 @@
-# 🏔️ 泰山派设备管理 · TaishanPi Manager Desktop
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+# 🏔️ TaishanPi Manager Desktop · 泰山派设备管理
 
 <p align="center">
-  <img src="docs/promo/pictures/设备概览.png" alt="泰山派设备管理界面预览" width="860">
+  <img src="docs/promo/pictures/设备概览.png" alt="TaishanPi Manager Desktop device overview" width="860">
 </p>
 
 <p align="center">
-  面向 LCSC TaishanPi RK3566 的 Windows 原生桌面管理工具
+  Windows desktop manager for the LCSC TaishanPi RK3566 board
 </p>
 
 <p align="center">
-  🪟 Windows · 🐍 Python · 🎨 PySide6 · 🔌 USB / 网络 ADB
+  🪟 Windows · 🐍 Python · 🎨 PySide6 · 🔌 USB / network ADB
 </p>
 
-## ✨ 项目简介
+<p align="center">
+  <a href="#what-it-is">What it is</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#preview">Preview</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#firmware">Firmware</a> ·
+  <a href="#connections">Connections</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+</p>
 
-泰山派设备管理是一款基于 PySide6 的 Windows 桌面应用，用于通过 USB ADB 或局域网连接、管理和调试 TaishanPi RK3566 设备。
+GitHub shows this English page by default. The same overview in Chinese is [README.zh-CN.md](README.zh-CN.md). Topic guides under [docs/](docs/README.md) stay in Chinese and are indexed in both languages.
 
-它把设备概览、文件传输、日志查看、交互终端、网络设置和插件管理整合在一个界面中，并提供网络流量监控、测速、代理、串口、摄像头、LD06 雷达和 GPIO 等工具。
+<a id="what-it-is"></a>
 
-## 🧰 功能一览
+## What it is
 
-| 模块 | 能做什么 |
+TaishanPi Manager Desktop is a Windows-native PySide6 application. It connects to an LCSC TaishanPi RK3566 board over USB ADB or network ADB, then manages files, logs, a shell, network settings, and plugins from one window.
+
+The window title is “泰山派 · 设备管理”. Device data goes through ADB. The app does not open a browser or an HTTP server for that path. The sidebar shows the running version from `APP_VERSION` in [`source/app_updates.py`](source/app_updates.py). This tree is **2.67**, and that commit is the GitHub tag [`v2.67-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.67-release).
+
+<a id="features"></a>
+
+## Features
+
+| Module | What it does |
 | --- | --- |
-| 🖥️ 设备概览 | 查看设备型号、系统、内核、主机名和网络状态 |
-| 📁 文件管理 | 在电脑与泰山派之间浏览、上传和下载文件 |
-| 💻 交互终端 | 持续 ADB PTY 会话、多标签、实时输出、复制粘贴和中断命令 |
-| 📋 系统日志 | 查看、刷新和导出板端日志，辅助定位启动与服务问题 |
-| 🌐 网络设置 | 扫描 Wi-Fi、同步配置、查看网卡与路由，并自动同步局域网 IP |
-| 🧩 插件中心 | 管理板端插件，导入可信第三方 ZIP，打开独立页面和状态卡片 |
-| 📊 网络流量 | 实时速度、累计流量、趋势图、局域网测速和公网测速 |
-| 🔀 网络代理 | 管理 Mihomo ARM64 核心、配置、模式、节点和服务自启 |
-| 🛠️ 硬件工具 | 串口助手、GPIO/I²C/SPI/PWM、摄像头和 LD06 雷达插件 |
+| 🖥️ Device overview | Hostname, OS, CPU, memory, chip temperature, uptime, `/` and `/userdata` storage, serial, kernel, and IPv4 network. The device list shows the ADB model string. Samples refresh about every 5 seconds. |
+| 📁 Files | Browse the board, upload, and download. The default directory is `/userdata`. |
+| 💻 Terminal | One persistent ADB shell per tab, live output, history, Tab completion, copy and paste, and Ctrl+C. |
+| 📋 Logs | Read kernel `dmesg`, `/var/log/messages`, the traffic-monitor log, and the monitor autostart log. Export the text on screen. |
+| 🌐 Network | Wi-Fi scan, saved profiles, sync to the board, interfaces, and routes. After a USB device is selected, the app reads the board LAN address. |
+| 🧩 Plugin center | Four installable board plugins, seven built-in tools, and imported third-party ZIP packages. |
+| 📊 Traffic | Live rate, totals, trend, LAN speed test, and public speed test, after the on-board monitor is installed and started. |
+| 🔀 Proxy | Mihomo **1.19.31** Linux ARM64: core install, config import, rule / global / direct mode, and node selection. |
+| 🛠️ Hardware tools | Serial assistant, pin helper (GPIO / I²C / SPI / PWM), camera preview, LD06 lidar, and on-board RGB. |
 
-## 🖼️ 界面预览
+The four installable plugins are network traffic, network proxy, camera assistant, and LD06 lidar. The seven built-in tools are the serial assistant, RGB control, pin helper, network settings, terminal, files, and logs. Filters in the plugin center are 全部 / 已安装 / 网络 / 系统 / 第三方.
 
-### 🧩 插件中心
+<a id="preview"></a>
 
-![插件中心（一）](docs/promo/pictures/插件中心1.png)
+## Interface preview
 
-![插件中心（二）](docs/promo/pictures/插件中心2.png)
+### Plugin center
 
-### 🌐 网络与设备管理
+![Plugin center, first view](docs/promo/pictures/插件中心1.png)
 
-![网络设置](docs/promo/pictures/网络设置.png)
+![Plugin center, second view](docs/promo/pictures/插件中心2.png)
 
-![网络流量插件](docs/promo/pictures/网络流量插件.png)
+### Network and device management
+
+![Network settings](docs/promo/pictures/网络设置.png)
+
+![Network traffic plugin](docs/promo/pictures/网络流量插件.png)
 
 <details>
-<summary>📂 展开查看更多：文件管理、系统日志与终端</summary>
+<summary>Files, system logs, and the terminal</summary>
 
-![文件管理](docs/promo/pictures/文件管理.png)
+![File manager](docs/promo/pictures/文件管理.png)
 
-![系统日志](docs/promo/pictures/系统日志.png)
+![System logs](docs/promo/pictures/系统日志.png)
 
-![终端](docs/promo/pictures/终端.png)
+![Terminal](docs/promo/pictures/终端.png)
 
 </details>
 
-### 🛠️ 硬件插件
+### Hardware plugins
 
-![引脚助手](docs/promo/pictures/引脚助手插件.png)
+![Pin helper](docs/promo/pictures/引脚助手插件.png)
 
 <details>
-<summary>🔎 展开查看更多：串口、摄像头、LD06 雷达与 RGB 灯控制</summary>
+<summary>Serial, camera, LD06 lidar, and RGB</summary>
 
-![串口助手](docs/promo/pictures/串口助手插件.png)
+![Serial assistant](docs/promo/pictures/串口助手插件.png)
 
-![摄像头助手](docs/promo/pictures/摄像头助手插件.png)
+![Camera assistant](docs/promo/pictures/摄像头助手插件.png)
 
-![LD06 雷达](docs/promo/pictures/LD06雷达插件.png)
+![LD06 lidar](docs/promo/pictures/LD06雷达插件.png)
 
-![RGB 灯控制](docs/promo/pictures/RGB灯控制插件.png)
+![RGB control](docs/promo/pictures/RGB灯控制插件.png)
 
 </details>
 
-## 🚀 快速开始
+<a id="quick-start"></a>
 
-### 📦 直接运行发布版
+## Quick start
 
-从 [GitHub Release · v2.62-release](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.62-release) 下载 `TaishanPiManager-v2.62-Windows-x64.zip`，解压后运行 `TaishanPiManager.exe`。这是便携运行包，无需安装 Python；页面自动生成的 Source code 不是运行包。[Gitee 发行版入口](https://gitee.com/qianmonai/TaishanPiManager-Desktop/releases)可用于查看该平台实际已发布的附件。
+### Run the published package
 
-请保留 EXE 同目录的 `adb`、`iperf3` 和 `licenses` 文件夹。必要插件资源已内嵌，无需另附 `source` 或 `plugins` 目录。首次使用时，将泰山派通过 USB 连接到电脑并启用 ADB 调试，随后在应用中刷新设备列表。
+Download [`TaishanPiManager-v2.67-Windows-x64.zip`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/download/v2.67-release/TaishanPiManager-v2.67-Windows-x64.zip) from [GitHub Release v2.67-release](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.67-release). Unzip it and run `TaishanPiManager.exe`. This is a portable package. It does not need Python. The “Source code” asset GitHub generates is the source archive, not the program you run. [Gitee releases](https://gitee.com/qianmonai/TaishanPiManager-Desktop/releases) lists the attachments published on that site.
 
-### 💻 从源码运行
+Keep the `adb`, `iperf3`, and `licenses` folders beside the EXE. The board-plugin resources the EXE needs are already packed inside it. You do not add a `source` or `plugins` directory next to the EXE. For a first connection, plug the TaishanPi in over USB, enable ADB on the board, and refresh the device list in the app.
 
-建议使用已验证的 Windows x64、Python 3.13 环境，以及可用的 ADB 工具。以下命令在 PowerShell 中执行；完整重建步骤见[运行与构建](docs/运行与构建.md)。
+### Run from source
+
+The commands below are for Windows x64 and Python 3.13, which is the version this repository’s build notes use. The published build environment recorded in [Run and build](docs/运行与构建.md) is Python 3.13.12. Run them in PowerShell. Rebuild steps, PyInstaller, and the smoke check are in that same guide.
 
 ```powershell
-git clone https://gitee.com/qianmonai/TaishanPiManager-Desktop.git
+git clone https://github.com/QianmoNai/TaishanPiManager-Desktop.git
 cd TaishanPiManager-Desktop
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install PySide6==6.11.2 pyte==0.8.2 wcwidth==0.8.3 PyYAML==6.0.3
 .\.venv\Scripts\python.exe source\desktop.py
 ```
 
-如果电脑上已有 Android SDK Platform Tools，也可以直接使用系统 `adb`。否则请保留项目中的 `adb` 目录，应用会优先查找随项目提供的工具。
+The same tree is also on Gitee: `https://gitee.com/qianmonai/TaishanPiManager-Desktop.git`.
 
-### 🔄 检查更新（Gitee）
+PySide6 is the UI, pyte and wcwidth parse the terminal, and PyYAML reads proxy configuration. The serial tool talks to the board serial port through ADB. Installing `pyserial` does not replace those packages.
 
-本地 v2.67 新增独立 ADB 服务端口 `127.0.0.1:5038`，不再共用手机助手默认的 `5037`。覆盖设备扫描、文件操作、终端和各类数据流；不自动停止其他软件。独立端口不能完全避免 USB 抢占，详见[使用说明](docs/使用说明.md)。v2.67 尚未发布；GitHub 已发布 v2.66-release。
+The app looks for `adb.exe` in this order: `TAISHAN_ADB`, then `adb\adb.exe` beside the program (the repository `adb` folder when you run from source), then `adb` on `PATH`. Keep the project `adb` folder when you run from source.
 
-侧栏点击“检查更新”，后台查询 Gitee 最新正式 Release，直接显示简短文字，不弹出独立窗口。发现新版时点击“前往发布页”查看说明并自行下载。无需连接开发板，不上传设备信息，不自动安装。普通 Git 标签不是更新来源；网络失败、限流或仓库不可公开访问时会明确提示，不能视为“已经是最新版”。详见[使用说明](docs/使用说明.md)。
+### Check for updates (Gitee)
 
-## 💾 烧录教程与固件下载
+This tree, and the GitHub `v2.67-release` package, runs its ADB server on `127.0.0.1:5038`. It does not share the phone-assistant default port `5037`. The dedicated port covers device scan, file transfer, network connect, plugin commands, the interactive terminal (including size sync), and the serial, lidar, and camera streams. The app does not stop other programs. Port `5038` is the PC-side server. The board’s network ADB port stays `5555`. A separate PC port does not by itself remove USB contention with another phone assistant. Details are in the [user guide](docs/使用说明.md).
 
-首次使用泰山派、需要重新烧录系统或恢复设备时，可参考以下资源：
+[v2.66-release](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.66-release) is the earlier GitHub package that put update results in the sidebar. It does not include the `5038` server. [v2.62-release](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.62-release) has neither the sidebar check nor that port.
 
-| 资源 | 链接 |
+The sidebar button “检查更新” asks Gitee for the latest formal release and prints a short line in the sidebar. It does not open a separate window. “前往发布页” opens the release page in the browser so you can read the notes and download a package yourself. The check does not need a board connected, does not upload device identity, and does not download or install anything. Ordinary Git tags are not update sources. A network failure, rate limit, or a repository the anonymous API cannot read is reported as a failure. That failure is not treated as “already up to date”.
+
+The checker calls only `https://gitee.com/api/v5/repos/qianmonai/TaishanPiManager-Desktop/releases/latest`. It does not read GitHub releases. When Gitee’s latest formal tag is older than the running `APP_VERSION`, the sidebar reports no update. That result does not mean GitHub has no package. To get the build that matches this tree, download the GitHub `v2.67-release` zip above.
+
+<a id="firmware"></a>
+
+## Flashing tutorial and firmware downloads
+
+For a first system image, a reflash, or a recovery, use the vendor material below. This repository is the device manager. It does not flash firmware. The plugin center can reboot a board that is already running; the on-screen note points firmware flashing at the Rockchip tools.
+
+| Resource | Link |
 | --- | --- |
-| 📖 泰山派烧录教程与下载中心 | [立创开发板 Wiki · TaishanPi RK3566](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html) |
-| ☁️ 泰山派固件发布（百度网盘） | [打开固件分享链接](https://pan.baidu.com/s/5esrmrCqZJGSMTMqvXbYOtA) |
-| ⚡ 固件下载（不限速入口） | [download.qianmo.icu](https://download.qianmo.icu/files/) |
+| 📖 TaishanPi flash tutorial and download center | [LCSC TaishanPi RK3566 Wiki](https://wiki.lckfb.com/zh-hans/tspi-rk3566/download-center.html) |
+| ☁️ Firmware share (Baidu Pan) | [Open the firmware share](https://pan.baidu.com/s/5esrmrCqZJGSMTMqvXbYOtA) |
+| ⚡ Firmware download (unlimited-speed entry) | [download.qianmo.icu](https://download.qianmo.icu/files/) |
 
-⚠️ 下载前请核对板型、固件版本和配套说明，烧录前备份重要数据。具体烧录工具、驱动及操作步骤以教程为准；本项目是设备管理工具，不提供固件烧录功能。实际下载速度取决于网络与服务器情况。
+Check the board model, firmware version, and the matching notes before you download. Back up data before flashing. Tools, drivers, and steps are the ones in the wiki. Download speed depends on the network and the server.
 
-## 🔗 连接方式
+<a id="connections"></a>
 
-- 🔌 USB ADB：适合首次配置、救援和没有网络的设备。
-- 🌐 局域网 ADB：适合日常调试和终端操作，默认使用设备的 `5555` 端口。
-- 🔄 USB 网卡：可通过 USB 网络连接设备，再由应用读取设备的局域网地址。
+## Connections
 
-⚠️ 应用使用当前 ADB 会话的设备权限执行操作。涉及安装插件、修改网络配置、启动服务和设备重启时，请确认目标设备和操作内容。
+- 🔌 USB ADB: first setup, recovery, and a board with no network.
+- 🌐 LAN ADB: day-to-day debugging and the terminal. The address form is `host:port`. The usual board port is `5555`.
+- 🔄 USB network adapter: the app can reach the board over USB networking and then read its LAN address.
 
-## 🗂️ 项目结构
+The app runs actions with the permissions of the current ADB session. Confirm the target board before you install a plugin, change network settings, start a service, or reboot. Network ADB uses the board’s current access. Keep that port off networks you do not trust.
+
+<a id="layout"></a>
+
+## Repository layout
 
 ```text
-docs/                使用说明、验证记录和项目资料
-docs/promo/pictures/ README 展示图片
-docs/assets/         历史截图与测试图片
-docs/history/        历史使用和验证文档
-docs/evidence/       测试数据、校验文件和实测结果
-source/              PySide6 桌面端源码与测试
-plugins/             随应用分发的板端插件
-examples/            第三方插件示例源码
-adb/                 Windows ADB 运行文件
-iperf3/              局域网测速工具
-server-speedtest/    自建公网测速服务示例
-licenses/            第三方组件许可证
-third-party-source/  第三方源码归档
-dist/                构建产物
+docs/                User guide, verification notes, and project material
+docs/promo/pictures/ Screenshots used by this README
+docs/assets/         Older screenshots and test images
+docs/history/        Older user and verification notes
+docs/evidence/       Test data, checksums, and recorded results
+source/              PySide6 desktop source and tests
+plugins/             Board plugins shipped with the app
+examples/            Sample third-party plugin sources
+adb/                 Windows ADB binaries
+iperf3/              LAN speed-test tool
+server-speedtest/    Example self-hosted public speed-test service
+licenses/            Third-party licenses
+third-party-source/  Archived third-party source
+dist/                Build output
 ```
 
-## 🕘 版本历史
+<a id="versions"></a>
 
-项目保留了从 `v1.0` 起的迭代提交历史，当前本地版本基线标签已到 `v2.67`（尚未推送）。查看历史可进入 [Gitee Tags](https://gitee.com/qianmonai/TaishanPiManager-Desktop/tags) 或 [GitHub Tags](https://github.com/QianmoNai/TaishanPiManager-Desktop/tags)；已编写的版本验证记录保存在 [`docs/`](docs/) 中，并非每个标签都有独立验证文档。
+## Versions
 
-当前正式发布版为 **[`v2.62-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.62-release)**，提供 Windows x64 精简便携包，解压即可运行。近期更新包括第三方 ZIP 插件导入与信任机制、独立页面和状态卡片、后台轮询、与本体一致的浅色/深色 UI，以及卡片淡入和内容变化时的轻量动画。使用方法见[使用说明](docs/使用说明.md)，开发与示例见[第三方插件包开发指南](docs/第三方插件开发.md)。
+The commit history starts at `v1.0`. `APP_VERSION` in `source/app_updates.py` is **2.67**. Tag `v2.67` is the baseline saved before the dedicated ADB port. Tag [`v2.67-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.67-release) points at the same commit as `master` and is the GitHub release for this tree, with the Windows x64 portable zip. Tags are listed on [GitHub](https://github.com/QianmoNai/TaishanPiManager-Desktop/tags) and [Gitee](https://gitee.com/qianmonai/TaishanPiManager-Desktop/tags). Written verification notes live under [`docs/`](docs/). Not every tag has its own note.
 
-📌 版本标签沿用“源码改动前保存基线”的约定：旧 `v2.62` 指向动画改动前的代码，**不是本次 Release 的源码标签**；下载或检查当前发布版源码请使用 `v2.62-release`。仅修改文档、图片或示例插件包不创建新的主程序版本标签。
+Earlier GitHub packages that are still published:
 
-## 📚 文档
+| Tag | What that package added |
+| --- | --- |
+| [`v2.62-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.62-release) | Third-party ZIP import and trust, separate pages, status cards, background polling, light/dark cards shared with the app, and a short fade when a card opens or its content changes |
+| [`v2.66-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.66-release) | Gitee update check shown in the sidebar, with failure text and a button that opens the release page |
+| [`v2.67-release`](https://github.com/QianmoNai/TaishanPiManager-Desktop/releases/tag/v2.67-release) | ADB server pinned to `127.0.0.1:5038` |
 
-- 🧩 [第三方插件包开发指南](docs/第三方插件开发.md)：插件包格式、独立页面、状态卡片、后台任务、板端 Shell 操作和开发示例。
-- 📖 [使用说明](docs/使用说明.md)
-- 🏗️ [运行与构建](docs/运行与构建.md)
-- 🌐 [网络代理使用说明](docs/网络代理使用说明.md)
-- 📜 [第三方组件说明](docs/第三方组件说明.md)
-- ✅ [验证记录与历史索引](docs/验证记录.md)
+The baseline tag `v2.62` is the tree from before the animation change. It is not the source tag for the v2.62 GitHub release. Download or inspect that release with `v2.62-release`. The same rule applies to `v2.67` and `v2.67-release`. A change that only touches documentation, images, or sample plugin packages does not create a new application version tag.
 
-## 🧪 开发与验证
+How to use the app: [user guide](docs/使用说明.md). Plugin packages: [third-party plugin guide](docs/第三方插件开发.md).
 
-运行源码测试：
+<a id="documentation"></a>
+
+## Documentation
+
+| | |
+| --- | --- |
+| This page | English overview, shown by GitHub by default |
+| [README.zh-CN.md](README.zh-CN.md) | The same overview in Chinese |
+| [docs/README.md](docs/README.md) | Index of the topic guides, in English and Chinese |
+
+The files under `docs/` are the existing Chinese guides. They stay in place so their links keep working. Start at the index.
+
+| Topic | Guide |
+| --- | --- |
+| 📖 Day-to-day use | [使用说明](docs/使用说明.md) |
+| 🏗️ Run from source and rebuild the portable zip | [运行与构建](docs/运行与构建.md) |
+| 🧩 Third-party plugin packages | [第三方插件开发](docs/第三方插件开发.md) |
+| 🌐 Network proxy | [网络代理使用说明](docs/网络代理使用说明.md) |
+| 📜 Third-party components and source | [第三方组件说明](docs/第三方组件说明.md) |
+| ✅ Verification notes | [验证记录](docs/验证记录.md) |
+| LD06 board plugin | [plugins/ld06-radar](plugins/ld06-radar/README.md) |
+
+<a id="develop"></a>
+
+## Develop and test
+
+From the repository root, after the virtual environment above exists:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s source -p "test_*.py"
 ```
 
-构建使用 `source/build_desktop.spec`。依赖安装、输出目录、运行文件复制和成品自检步骤见[运行与构建](docs/运行与构建.md)；测试依赖实际环境，完整测试不等于全部硬件已经实机验证。
+The package spec is `source/build_desktop.spec`. Dependency install, output directories, copying `adb`, `iperf3`, and `licenses`, and the `--smoke-test` check are in [Run and build](docs/运行与构建.md). The automated tests depend on the machine they run on. A full unit-test run is not a hardware pass of every USB, network, and peripheral setup.
 
-## 🤝 贡献
+<a id="contributing"></a>
 
-欢迎提交 Issue 报告问题或提出功能建议。提交代码时请说明：
+## Contributing
 
-1. 使用的泰山派系统版本和连接方式；
-2. 是否安装了相关插件；
-3. 复现步骤、预期行为和实际行为；
-4. 相关日志或截图，以及是否影响 USB ADB 和局域网 ADB。
+Issues and suggestions are welcome. With a code change, please include:
 
-## ⚖️ 许可证
+1. The TaishanPi system version and how you connected.
+2. Whether the related plugin is installed.
+3. Steps, what you expected, and what happened.
+4. Logs or screenshots, and whether USB ADB and LAN ADB are both affected.
 
-项目中包含的第三方组件分别遵循其原始许可证，详见 [`licenses/`](licenses/) 和 [第三方组件说明](docs/第三方组件说明.md)。
+Remove passwords, tokens, and private subscription URLs from logs.
 
+<a id="license"></a>
+
+## License
+
+Third-party components in this tree keep their own licenses. See [`licenses/`](licenses/) and the [third-party component notes](docs/第三方组件说明.md).
+
+---
+
+<p align="center">
+  <a href="README.md">English</a> |
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/README.md">Doc index</a> ·
+  <a href="https://github.com/QianmoNai/TaishanPiManager-Desktop/releases">GitHub Releases</a> ·
+  <a href="https://gitee.com/qianmonai/TaishanPiManager-Desktop/releases">Gitee Releases</a>
+</p>
